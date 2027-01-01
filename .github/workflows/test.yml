@@ -1,24 +1,13 @@
 name: Tests
-on:
-  push:
-    branches: [main]
+on: [push, pull_request]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  arrange:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          set -e
-          mkdir -p src data tests fonts icons
-          git mv feed.js lp.js pods.js records.js weigh.js src/
-          git mv example-records.js ingredients.js data/
-          git mv feed.test.js lp.test.js other.test.js tests/
-          git mv barlow-400.woff2 barlow-600.woff2 barlow-semi-condensed-600.woff2 OFL.txt fonts/
-          git mv icon.svg icon-192.png icon-512.png icons/
-          npm test
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Put files in their folders"
-          git push
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
